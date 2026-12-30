@@ -1,170 +1,369 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Galaxy – Das Handbuch</title>
-  <meta name="description" content="Galaxy erklärt als Heldenreise in zehn Stationen – das Handbuch von Robin Brandt.">
-  <meta name="author" content="Robin Brandt">
-  <meta name="theme-color" content="#070719">
-  <meta property="og:title" content="Galaxy – Das Handbuch">
-  <meta property="og:description" content="Wie aus einer Idee in Dossenheim ein eigenes Universum im Browser wurde. Ein Handbuch von Robin Brandt.">
-  <meta property="og:type" content="book">
-  <meta property="og:image" content="https://rob088.github.io/galaxy-handbuch/cover.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230e1030'/%3E%3Cpath d='M32 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6z' fill='%23ffd77a'/%3E%3C/svg%3E">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { color-scheme: dark; }
-    body {
-      min-height: 100vh;
-      color: #f4f3ff;
-      background:
-        radial-gradient(ellipse at 75% 35%, rgba(89, 69, 190, .28), transparent 48%),
-        radial-gradient(ellipse at 10% 90%, rgba(30, 110, 160, .16), transparent 45%),
-        linear-gradient(160deg, #08081c 0%, #0c0d2b 52%, #050611 100%);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-    .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-    .wrap { position: relative; z-index: 1; width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: .85rem; letter-spacing: .12em; }
-    .brand { font-weight: 750; }
-    .brand span { color: #ffd77a; margin-right: 8px; }
-    .edition { color: #b8b9d6; letter-spacing: .04em; }
-    .hero { display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 70px; padding: 82px 0 90px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border: 1px solid rgba(255,215,122,.28); border-radius: 999px; color: #ffda87; background: rgba(255,215,122,.07); font-size: .78rem; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
-    h1 { margin: 26px 0 24px; font-size: clamp(3.3rem, 8vw, 6.6rem); line-height: .96; letter-spacing: -.055em; font-weight: 800; }
-    h1 .sub { display: block; font-size: .57em; letter-spacing: -.035em; line-height: 1.3; background: linear-gradient(90deg, #ffe29a, #f6d5ef 48%, #9ddcf2); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .intro { max-width: 590px; color: #d0d1e8; font-size: 1.17rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
-    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 60px; padding: 16px 28px; border-radius: 14px; font: inherit; font-weight: 750; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; cursor: pointer; }
-    .primary { background: linear-gradient(120deg, #ffe5a3, #ffcf68); color: #171327; font-size: 1.12rem; box-shadow: 0 10px 40px rgba(255,207,104,.2); }
-    .secondary { border: 1px solid rgba(255,255,255,.22); color: #fff; background: rgba(255,255,255,.05); }
-    .btn:hover { transform: translateY(-2px); }
-    .secondary:hover { background: rgba(255,255,255,.12); }
-    a:focus-visible, button:focus-visible { outline: 3px solid #9ddcf2; outline-offset: 4px; }
-    .meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 30px; color: #aaaed0; font-size: .9rem; }
-    .meta span + span::before { content: "·"; margin-right: 22px; color: #ffd77a; }
-    .cover-wrap { position: relative; }
-    .cover-wrap::before { content: ""; position: absolute; inset: 12% -12%; border: 1px solid rgba(190,180,255,.22); border-radius: 50%; transform: rotate(-22deg); box-shadow: 0 0 100px rgba(104,88,230,.3); }
-    .cover { position: relative; display: block; transform: rotate(4deg); transition: transform .3s ease; }
-    .cover:hover { transform: rotate(0); }
-    .cover img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 35px 80px rgba(0,0,0,.6); }
-    .reader { border-top: 1px solid rgba(255,255,255,.1); padding: 54px 0 60px; scroll-margin-top: 16px; }
-    .reader-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
-    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; letter-spacing: -.025em; }
-    .reader-head p { color: #b8b9d6; margin-top: 8px; }
-    .reader-head a { color: #ffe09a; text-underline-offset: 4px; white-space: nowrap; }
-    .viewer { min-height: 260px; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; background: rgba(255,255,255,.035); overflow: hidden; }
-    .load { min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 30px; text-align: center; }
-    .load p { color: #c5c6df; }
-    iframe { display: block; width: 100%; height: min(85vh, 1000px); border: 0; }
-    footer { padding: 24px 0 34px; border-top: 1px solid rgba(255,255,255,.1); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: #aaaed0; font-size: .88rem; }
-    [hidden] { display: none !important; }
-    @media (max-width: 800px) {
-      .hero { grid-template-columns: 1fr; gap: 54px; padding: 48px 0 64px; }
-      .cover-wrap { width: min(78%, 330px); margin: 0 auto; }
-      .intro { font-size: 1.06rem; }
-      .reader-head { align-items: start; flex-direction: column; gap: 12px; }
-    }
-    @media (max-width: 480px) {
-      header { padding: 20px 0; }
-      .edition { font-size: .75rem; text-align: right; }
-      .actions { flex-direction: column; }
-      .btn { width: 100%; padding-inline: 18px; text-align: center; }
-      .meta { gap: 6px 14px; }
-      .meta span + span::before { margin-right: 14px; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galaxy – Das Handbuch</title>
+<meta name="description" content="Galaxy erklärt als Heldenreise in zehn Stationen – das Handbuch von Robin Brandt.">
+<meta name="author" content="Robin Brandt">
+<meta name="theme-color" content="#040714">
+<meta property="og:title" content="Galaxy – Das Handbuch">
+<meta property="og:description" content="Wie aus einer Idee in Dossenheim ein eigenes Universum im Browser wurde. Ein Handbuch von Robin Brandt.">
+<meta property="og:type" content="book">
+<meta property="og:image" content="https://rob088.github.io/galaxy-handbuch/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230e1030'/%3E%3Cpath d='M32 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6z' fill='%23ffd77a'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark;--cyan:#79e7f5;--gold:#ffd88a;--text:#eef5ff;--muted:#a8bad0;--line:rgba(121,231,245,.25)}
+html{min-height:100%;background:#030510}
+body{min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 55% 35%,#172454 0%,#0b102e 32%,#050719 66%,#02030b 100%);line-height:1.5;overflow-x:hidden}
+button,a{font:inherit}
+button{color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+.space{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.nebula{position:absolute;inset:0;background:radial-gradient(ellipse at 28% 25%,rgba(117,66,190,.2),transparent 40%),radial-gradient(ellipse at 72% 50%,rgba(16,139,185,.17),transparent 43%)}
+.planet{position:absolute;width:min(62vw,780px);aspect-ratio:1;left:50%;top:43%;transform:translate(-42%,-10%);border-radius:50%;background:radial-gradient(circle at 30% 22%,#4e91b5 0%,#28577f 12%,#17355f 29%,#0c1a3b 47%,#060c21 65%,#030511 76%);box-shadow:0 -3px 35px rgba(103,205,255,.33),0 -1px 100px rgba(73,137,255,.18),inset 0 3px 8px rgba(155,227,255,.55);opacity:.9}
+.planet::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(158deg,transparent 0 22px,rgba(150,210,240,.045) 23px 35px,transparent 36px 70px),radial-gradient(ellipse at 35% 20%,rgba(200,235,255,.18),transparent 40%)}
+.orbit{position:absolute;width:min(90vw,1100px);height:min(24vw,300px);left:51%;top:48%;border:1px solid rgba(143,216,255,.22);border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);box-shadow:0 0 30px rgba(90,160,255,.05)}
+.moon{position:absolute;width:54px;height:54px;border-radius:50%;left:29%;top:25%;background:radial-gradient(circle at 30% 30%,#c9d4e8,#596783 40%,#11182e 72%);opacity:.75}
+.canopy{position:absolute;inset:0;background:linear-gradient(90deg,#04060d 0 1.2%,#151c2b 1.2% 2%,transparent 2.1% 97.9%,#151c2b 98% 98.8%,#04060d 98.8%);box-shadow:inset 0 0 120px rgba(0,0,0,.7)}
+.canopy svg{width:100%;height:100%}
+.cockpit{position:relative;z-index:1;min-height:100svh;padding:14px clamp(14px,2.5vw,38px);display:grid;grid-template-rows:auto 1fr auto;gap:14px;max-width:1800px;margin:auto}
+.mono,.hud-label,.eyebrow,.mission-no,.top-meta,.status{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;background:linear-gradient(180deg,rgba(20,29,46,.96),rgba(7,12,25,.88));border:1px solid var(--line);border-top:3px solid #45556c;border-radius:12px;box-shadow:0 10px 35px #0008}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:.2em;font-weight:800;font-size:1rem}
+.brand-icon{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--cyan);border-radius:50%;color:var(--cyan);font-size:1.2rem}
+.top-meta{font-size:.72rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.status{display:inline-flex;align-items:center;gap:8px;color:var(--cyan)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:#7cf0c2;box-shadow:0 0 10px #7cf0c2}
+.tools{display:flex;gap:8px;align-items:center}
+.tool{min-height:40px;padding:7px 13px;border:1px solid var(--line);border-radius:7px;background:#0c1728;font-size:.82rem}
+.tool:hover{background:#172c43}
+main{display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr) minmax(270px,350px);gap:18px;align-items:stretch}
+.panel{position:relative;background:linear-gradient(145deg,rgba(12,25,43,.88),rgba(5,11,25,.78));border:1px solid var(--line);border-radius:4px;padding:16px;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:inset 0 0 30px rgba(70,170,210,.04),0 12px 40px #0005}
+.panel::before,.panel::after{content:"";position:absolute;width:16px;height:16px;pointer-events:none}
+.panel::before{top:-1px;left:-1px;border-top:2px solid var(--cyan);border-left:2px solid var(--cyan)}
+.panel::after{right:-1px;bottom:-1px;border-bottom:2px solid var(--cyan);border-right:2px solid var(--cyan)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.panel h2{font-size:.9rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan)}
+.hud-label{font-size:.68rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.missions{list-style:none;display:grid;gap:5px}
+.mission{width:100%;display:grid;grid-template-columns:29px 1fr;gap:9px;text-align:left;padding:9px 10px;background:transparent;border:1px solid transparent;border-radius:3px;transition:background .15s,border-color .15s;align-items:center}
+.mission:hover{background:rgba(121,231,245,.08);border-color:rgba(121,231,245,.2)}
+.mission[aria-pressed="true"]{background:linear-gradient(90deg,rgba(121,231,245,.2),rgba(121,231,245,.04));border-color:rgba(121,231,245,.45);box-shadow:inset 3px 0 var(--cyan)}
+.mission-no{color:var(--cyan);font-size:.75rem}
+.mission-name{font-size:.88rem;font-weight:550;line-height:1.25;display:block}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:26px 8px 14px;min-width:0}
+.eyebrow{color:var(--gold);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 2px 12px #000}
+h1{font-size:clamp(3.6rem,7.4vw,7.5rem);line-height:.9;letter-spacing:-.055em;font-weight:850;margin:17px 0 10px;text-shadow:0 4px 35px rgba(0,0,0,.8)}
+h1 .subtitle{display:block;font-size:.43em;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;color:#bceff7;margin-top:15px;font-weight:500}
+.intro{max-width:520px;margin:24px auto 0;font-size:1.02rem;line-height:1.65;color:#dce6f5;text-shadow:0 2px 10px #000,0 0 20px #000}
+.reticle{position:relative;width:150px;height:150px;margin:22px 0;opacity:.8;flex-shrink:0}
+.reticle svg{width:100%;height:100%}
+.location{font-size:.7rem;letter-spacing:.16em;color:#c3eaf1;background:rgba(3,8,22,.65);padding:7px 14px;border:1px solid rgba(121,231,245,.2);border-radius:30px;text-transform:uppercase}
+.detail{display:flex;flex-direction:column;align-self:center}
+.detail-number{font-size:3.6rem;line-height:1;color:var(--gold);font-weight:300;margin:8px 0 18px;letter-spacing:-.04em}
+.detail h3{font-size:1.45rem;line-height:1.22;letter-spacing:-.02em;margin-bottom:16px}
+.detail-summary{color:#cfdaea;font-size:.96rem;line-height:1.7}
+.detail-note{margin-top:18px;padding:12px;border-left:2px solid var(--gold);background:rgba(255,216,138,.06);font-size:.85rem;color:#e3d8bf}
+.detail-actions{margin-top:22px;display:grid;gap:12px}
+.detail-link{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--cyan);background:rgba(121,231,245,.1);color:#c9f7ff;text-decoration:none;font-weight:650;font-size:.9rem}
+.detail-link:hover{background:rgba(121,231,245,.2)}
+.pager{display:flex;justify-content:space-between;gap:8px}
+.pager button{flex:1;padding:8px;min-height:40px;background:transparent;border:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager button:not(:disabled):hover{color:#fff;background:#ffffff0d}
+.console{background:linear-gradient(180deg,#1b2638 0%,#0b1220 12%,#070d19 100%);border:1px solid #3b4b60;border-top:3px solid #62758c;border-radius:24px 24px 10px 10px;padding:18px 22px;display:grid;grid-template-columns:1fr minmax(330px,1.25fr) 1fr;gap:22px;align-items:center;box-shadow:0 -12px 50px #0009,inset 0 1px 0 #ffffff20}
+.console-left{display:flex;align-items:center;gap:15px;min-width:0}
+.cover{width:58px;flex:none;display:block;border:1px solid #607087;border-radius:3px;box-shadow:0 5px 18px #0008}
+.cover img{display:block;width:100%;height:auto}
+.book-title{font-weight:700}
+.console small{display:block;color:var(--muted);font-size:.78rem;margin-top:3px}
+.download{display:inline-block;margin-top:7px;color:var(--cyan);font-size:.85rem;text-underline-offset:4px}
+.launch{display:flex;align-items:center;justify-content:center;gap:13px;min-height:76px;padding:15px 20px;border:1px solid #ffe8b7;background:linear-gradient(180deg,#ffe7ae,#ffca70);color:#111323;text-decoration:none;font-weight:850;font-size:1.12rem;text-align:center;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);box-shadow:inset 0 0 25px rgba(255,255,255,.35)}
+.launch-wrap{filter:drop-shadow(0 0 18px rgba(255,207,117,.27));transition:transform .18s,filter .18s}
+.launch-wrap:hover{transform:translateY(-2px);filter:drop-shadow(0 0 25px rgba(255,207,117,.5))}
+.launch svg{width:24px;height:24px;flex:none}
+.future{display:flex;gap:13px;align-items:center;padding:13px 15px;border:1px dashed rgba(255,216,138,.48);background:rgba(255,216,138,.045);border-radius:6px}
+.future-icon{font-size:1.5rem;color:var(--gold)}
+.future strong{display:block;font-size:.91rem;color:var(--gold);line-height:1.4}
+footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#9aabc0;font-size:.72rem;padding:0 5px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+body.paused *,body.paused *::before{animation-play-state:paused!important}
+@media(max-width:1150px){
+ main{grid-template-columns:minmax(220px,270px) 1fr}
+ .detail{grid-column:1/-1;align-self:stretch}
+ .console{grid-template-columns:1fr 1fr}
+ .launch-wrap{grid-column:1/-1;grid-row:1}
+ .top-meta .edition{display:none}
+}
+@media(max-width:720px){
+ .cockpit{padding:9px;gap:12px}
+ header{padding:10px;flex-wrap:wrap;gap:9px}
+ .brand{font-size:.85rem;gap:8px}
+ .brand-icon{width:30px;height:30px}
+ .top-meta{display:none}
+ .tools{margin-left:auto}
+ main{display:flex;flex-direction:column;gap:12px}
+ .center{padding:25px 5px 8px}
+ h1{font-size:clamp(3.5rem,16vw,5.5rem)}
+ .intro{font-size:.94rem;margin-top:18px}
+ .reticle{width:90px;height:90px;margin:18px 0}
+ .console{display:contents}
+ .launch-wrap{grid-auto-flow:row}
+ /* Mobile order is handled by moving the console below; see script */
+ .planet{width:150vw;top:24%;left:50%;transform:translate(-45%,0);opacity:.65}
+ .orbit{width:180vw;height:55vw;top:32%}
+ .moon{left:5%;top:39%;width:32px;height:32px}
+ .panel{padding:13px}
+ .mission{padding:11px 9px}
+ .detail h3{font-size:1.3rem}
+ .detail-number{font-size:2.6rem;margin:4px 0 10px}
+ .canopy svg{opacity:.45}
+ .launch{min-height:66px;font-size:1rem;padding:14px 18px}
+ footer{justify-content:center;text-align:center;padding:8px}
+}
+@media(max-width:720px){
+ .cockpit{display:flex;flex-direction:column}
+ main{display:contents}
+ header{order:0}.center{order:1}.launch-wrap{order:2}.left{order:3}.detail{order:4}.console{order:5}footer{order:6}
+ .console{display:grid;grid-template-columns:1fr;gap:14px;padding:16px;border-radius:16px 16px 8px 8px}
+}
+@media(min-width:721px) and (max-height:760px) and (min-width:1151px){
+ .mission{padding-block:5px}.center{padding-top:10px}.reticle{width:80px;height:80px;margin:10px 0}h1{font-size:5rem}.intro{margin-top:14px}.console{padding:12px 18px}.launch{min-height:62px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.mobile-launch{display:none}
+@media(max-width:720px){
+ .mobile-launch{display:block;width:100%;margin:20px 0}
+ .center .reticle{margin:12px 0 0}
+ .launch-wrap{display:none}
+}
+@media(min-width:1600px){.console{padding:22px 28px}}
+</style>
 </head>
 <body>
-  <svg class="stars" aria-hidden="true" width="100%" height="100%">
-    <defs>
-      <pattern id="s1" width="137" height="163" patternUnits="userSpaceOnUse">
-        <circle cx="12" cy="18" r=".8" fill="#fff" opacity=".65"/>
-        <circle cx="89" cy="42" r=".6" fill="#c9d8ff" opacity=".45"/>
-        <circle cx="51" cy="96" r="1.1" fill="#fff" opacity=".5"/>
-        <circle cx="119" cy="139" r=".7" fill="#ffe6ad" opacity=".6"/>
-      </pattern>
-      <pattern id="s2" width="311" height="277" patternUnits="userSpaceOnUse">
-        <circle cx="73" cy="51" r="1.3" fill="#fff" opacity=".85"/>
-        <circle cx="230" cy="180" r="1.1" fill="#c6baff" opacity=".8"/>
-        <circle cx="160" cy="250" r=".8" fill="#fff" opacity=".6"/>
-      </pattern>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#s1)"/>
-    <rect width="100%" height="100%" fill="url(#s2)"/>
+<div class="space" aria-hidden="true">
+ <div class="nebula"></div>
+ <canvas id="stars"></canvas>
+ <div class="moon"></div>
+ <div class="planet"></div>
+ <div class="orbit"></div>
+ <div class="canopy">
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="none">
+   <defs><linearGradient id="frame" x1="0" x2="1"><stop stop-color="#03050c"/><stop offset=".5" stop-color="#182234"/><stop offset="1" stop-color="#050812"/></linearGradient></defs>
+   <path d="M0 0H230L55 230L30 850L170 1000H0Z" fill="url(#frame)"/>
+   <path d="M1600 0H1370L1545 230L1570 850L1430 1000H1600Z" fill="url(#frame)"/>
+   <path d="M230 0L55 230L30 850L170 1000M1370 0L1545 230L1570 850L1430 1000" fill="none" stroke="#385064" stroke-width="2"/>
+   <path d="M0 0H1600V25L1050 70H550L0 25Z" fill="#050914"/>
+   <path d="M0 1000V920L300 875H1300L1600 920V1000Z" fill="#050914" opacity=".85"/>
   </svg>
-  <div class="wrap">
-    <header>
-      <div class="brand"><span aria-hidden="true">✦</span>GALAXY</div>
-      <div class="edition">Ausgabe Dezember 2026</div>
-    </header>
-    <main>
-      <section class="hero" aria-labelledby="title">
-        <div>
-          <p class="eyebrow">Handbuch &amp; Heldenreise</p>
-          <h1 id="title">Galaxy <span class="sub">– Das Handbuch</span></h1>
-          <p class="intro">In diesem Handbuch von Robin Brandt erlebst du Galaxy als Heldenreise in zehn Stationen: von einer Idee in Dossenheim bis zu einem eigenen Universum im Browser. Jede Station verbindet die Geschichte mit einer praktischen Anleitung, damit du direkt loslegen kannst. Dabei siehst du immer, was bereits live ist und was bald kommt.</p>
-          <div class="actions">
-            <a class="btn primary" href="./galaxy-handbuch.pdf">
-              Handbuch öffnen
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn secondary" href="./galaxy-handbuch.pdf" download="Galaxy-Das-Handbuch.pdf">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>
-              PDF herunterladen
-            </a>
-          </div>
-          <div class="meta"><span>Von Robin Brandt</span><span>14 Seiten</span><span>Galaxy Two v7.3 &amp; Universal V26</span></div>
-        </div>
-        <div class="cover-wrap">
-          <a class="cover" href="./galaxy-handbuch.pdf" aria-label="Galaxy – Das Handbuch als PDF öffnen">
-            <img src="./cover.jpg" width="778" height="1100" alt="Titelbild von Galaxy – Das Handbuch">
-          </a>
-        </div>
-      </section>
-      <section class="reader" id="lesen" aria-labelledby="read-title">
-        <div class="reader-head">
-          <div>
-            <h2 id="read-title">Direkt hier lesen</h2>
-            <p>Die ganze Ausgabe als PDF.</p>
-          </div>
-          <a href="./galaxy-handbuch.pdf">PDF in eigener Ansicht öffnen</a>
-        </div>
-        <div class="viewer" id="viewer">
-          <div class="load" id="load">
-            <p id="load-text">Du kannst das Handbuch auch direkt auf dieser Seite lesen.</p>
-            <button class="btn secondary" type="button" id="embed-button" hidden>Leseansicht vorbereiten</button>
-            <noscript><a class="btn secondary" href="./galaxy-handbuch.pdf">PDF öffnen</a></noscript>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer><span>© 2026 Robin Brandt</span><span>Dossenheim / Heidelberg</span></footer>
+ </div>
+</div>
+
+<div class="cockpit">
+ <header>
+  <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span> GALAXY</div>
+  <div class="top-meta"><span class="status" data-i18n="ready">Cockpit bereit</span> <span class="edition">&nbsp; / &nbsp; Ausgabe Dezember 2026</span></div>
+  <div class="tools">
+   <button class="tool" id="motion" type="button" aria-pressed="false" data-i18n="pause">Sterne pausieren</button>
+   <button class="tool" id="lang" type="button" aria-label="Switch to English" lang="en">EN</button>
   </div>
-  <script>
-    (function () {
-      var button = document.getElementById("embed-button");
-      var text = document.getElementById("load-text");
-      var clicks = 0;
-      button.hidden = false;
-      button.addEventListener("click", function () {
-        clicks += 1;
-        if (clicks === 1) {
-          text.textContent = "Die Leseansicht lädt das vollständige PDF (1,6 MB).";
-          button.textContent = "Jetzt hier lesen";
-          return;
-        }
-        var frame = document.createElement("iframe");
-        frame.src = "./galaxy-handbuch.pdf";
-        frame.title = "Galaxy – Das Handbuch (PDF)";
-        var viewer = document.getElementById("viewer");
-        viewer.replaceChildren(frame);
-      });
-    })();
-  </script>
+ </header>
+
+ <main>
+  <nav class="panel left" aria-labelledby="missions-title">
+   <div class="panel-head"><h2 id="missions-title" data-i18n="missions">Missionen</h2><span class="hud-label">01 — 10</span></div>
+   <ol class="missions" id="mission-list"></ol>
+  </nav>
+
+  <section class="center" aria-labelledby="title">
+   <div>
+    <p class="eyebrow" data-i18n="eyebrow">Handbuch &amp; Heldenreise · Robin Brandt</p>
+    <h1 id="title"><span>Galaxy</span><span class="sr"> – </span><span class="subtitle" data-i18n="subtitle">Das Handbuch</span></h1>
+    <p class="intro" data-i18n="intro">In diesem Handbuch von Robin Brandt erlebst du Galaxy als Heldenreise in zehn Stationen: von einer Idee in Dossenheim bis zu einem eigenen Universum im Browser. Wähle eine Mission in der Konsole oder öffne das vollständige Handbuch.</p>
+   </div>
+   <div class="reticle" aria-hidden="true">
+    <svg viewBox="0 0 160 160" fill="none">
+     <circle cx="80" cy="80" r="65" stroke="#79e7f5" stroke-opacity=".3" stroke-dasharray="3 9"/>
+     <circle cx="80" cy="80" r="46" stroke="#79e7f5" stroke-opacity=".45"/>
+     <path d="M80 0v24M80 136v24M0 80h24M136 80h24" stroke="#79e7f5" stroke-opacity=".8"/>
+     <path d="M80 62l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#ffd88a"/>
+    </svg>
+   </div>
+  <div class="mobile-launch">
+   <a class="launch" href="./galaxy-handbuch.pdf">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg>
+    <span data-i18n="launch">Launch / Handbuch öffnen (PDF)</span>
+   </a>
+  </div>
+   <p class="location mono"><span aria-hidden="true">◎ </span><span data-i18n="location">Startpunkt · Erde · Heidelberg</span></p>
+  </section>
+
+  <section class="panel detail" id="detail" aria-labelledby="detail-heading">
+   <div class="panel-head"><h2 id="detail-heading" data-i18n="briefing">Missionsbriefing</h2><span class="hud-label" id="detail-page"></span></div>
+   <div id="detail-content" aria-live="polite" aria-atomic="true">
+    <div class="detail-number mono" id="detail-number"></div>
+    <h3 id="detail-title"></h3>
+    <p class="detail-summary" id="detail-summary"></p>
+    <p class="detail-note" id="detail-note"></p>
+   </div>
+   <div class="detail-actions">
+    <a class="detail-link" id="chapter-link" href="./galaxy-handbuch.pdf"><span id="chapter-text">Kapitel im PDF öffnen</span><span aria-hidden="true">↗</span></a>
+    <div class="pager">
+     <button type="button" id="prev"><span aria-hidden="true">← </span><span data-i18n="prev">Zurück</span></button>
+     <button type="button" id="next"><span data-i18n="next">Weiter</span><span aria-hidden="true"> →</span></button>
+    </div>
+   </div>
+  </section>
+ </main>
+
+ <section class="console" aria-label="Startkonsole">
+  <div class="console-left">
+   <a class="cover" href="./galaxy-handbuch.pdf" id="cover-link" aria-label="Handbuch als PDF öffnen"><img src="./cover.jpg" width="778" height="1100" alt=""></a>
+   <div><p class="book-title">Robin Brandt</p><small data-i18n="bookmeta">14 Seiten · Dezember 2026</small><a class="download" href="./galaxy-handbuch.pdf" download="Galaxy-Das-Handbuch.pdf" data-i18n="download">↓ PDF herunterladen</a></div>
+  </div>
+  <div class="launch-wrap">
+   <a class="launch" href="./galaxy-handbuch.pdf">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg>
+    <span data-i18n="launch">Launch / Handbuch öffnen (PDF)</span>
+   </a>
+  </div>
+  <aside class="future" id="work-2030" aria-label="Work 2030">
+   <span class="future-icon" aria-hidden="true">◇</span>
+   <div><strong data-i18n="future">Work 2030 – das Buch (kommt bald), EN &amp; DE</strong><small data-i18n="futureNote">Vorgesehener Platz für das kommende Buch mit 120 Seiten.</small></div>
+  </aside>
+ </section>
+ <footer><span>© 2026 Robin Brandt · Dossenheim / Heidelberg</span><span>Galaxy Two v7.3 &amp; Universal V26</span></footer>
+</div>
+
+<noscript><div style="position:relative;z-index:2;padding:20px;background:#070d19"><p>JavaScript ist deaktiviert. <a href="./galaxy-handbuch.pdf">Öffne hier das vollständige Handbuch als PDF.</a></p></div></noscript>
+<script>
+(function(){
+"use strict";
+var missions = [
+{page:2,title:["Die gewohnte Welt","The Ordinary World"],sub:["Dossenheim, tausend Tabs und ein zu enges Internet","Dossenheim, a thousand tabs and an internet too small"],de:"Viele Projekte bestehen nebeneinander, doch im normalen Web wirken sie wie eine flache Liste aus Links. Galaxy und Universal machen daraus einen begehbaren 3D-Raum direkt im Browser.",en:"Many projects exist side by side, but on the ordinary web they look like a flat list of links. Galaxy and Universal turn this into a 3D space you can explore directly in your browser.",nd:"Das Modul stellt Galaxy Two, Universal und die getrennte Kinderversion vor.",ne:"This module introduces Galaxy Two, Universal and the separate kids version."},
+{page:3,title:["Der Ruf des Abenteuers","The Call to Adventure"],sub:["„Was wäre, wenn du nicht klickst, sondern fliegst?“","“What if you flew instead of clicking?”"],de:"Die Frage hinter Galaxy: Warum erleben wir Webseiten wie Aktenschränke und nicht wie Planeten? Zusammen mit einer Crew aus KI-Bots entstand daraus die Idee einer eigenen Welt.",en:"The question behind Galaxy: why do we experience websites like filing cabinets instead of planets? Working with a crew of AI bots, this became the idea for a world of our own.",nd:"Schnellstart in 60 Sekunden: Figur wählen, losfliegen und die Steuerung für Desktop und Handy lernen.",ne:"Quick start in 60 seconds: choose your character, take off and learn the desktop and mobile controls."},
+{page:5,title:["Die Weigerung","Refusal of the Call"],sub:["Warum fast niemand ein eigenes Universum baut","Why almost nobody builds their own universe"],de:"Frühe Versionen waren überladen, Beschriftungen überlappten sich und die Steuerung war hakelig. Durch wiederholtes Bauen, Testen und Verbessern entstanden Galaxy Two v7.3 und Universal V26.",en:"Early versions were overloaded, labels overlapped and the controls were awkward. Repeated building, testing and improving led to Galaxy Two v7.3 and Universal V26.",nd:"Technik, Ansichtsmodi, automatisches 2D-Fallback und der neurale Stichwort-Filter.",ne:"Technology, viewing modes, automatic 2D fallback and the neural keyword filter."},
+{page:6,title:["Begegnung mit dem Mentor","Meeting the Mentor"],sub:["Maya, der Orden und deine Crew","Maya, the order and your crew"],de:"Maya ist die einzige Meister-Figur und empfängt dich auf Erde · Heidelberg. Lerne den Orden der Sieben Zufluchten, die weiteren Schlüsselpersonen und die Crew hinter dem Projekt kennen.",en:"Maya is the only character with the title Meister and welcomes you on Earth · Heidelberg. Meet the Order of the Seven Sanctuaries, the other key characters and the crew behind the project.",nd:"Übersicht der spielbaren Helden und Begleiter. Mit H wechselst du deine Figur.",ne:"An overview of playable heroes and companions. Press H to change your character."},
+{page:8,title:["Überschreiten der ersten Schwelle","Crossing the First Threshold"],sub:["Startpunkt Erde · Heidelberg","Starting point Earth · Heidelberg"],de:"Du startest auf Erde · Heidelberg am Neckar, mit der Alten Brücke und dem Heidelberger Schloss. Wenn du bereit bist, steigst du ins Raumschiff und hebst ins All ab.",en:"You begin on Earth · Heidelberg by the Neckar, with the Old Bridge and Heidelberg Castle. When you are ready, board your spaceship and take off into space.",nd:"Die Karte des Universums: Sonnensysteme, Projektgalaxien und die vier Epochen von Universal.",ne:"The map of the universe: solar systems, project galaxies and the four eras of Universal."},
+{page:9,title:["Prüfungen, Verbündete und Feinde","Trials, Allies and Enemies"],sub:["Vom Besucher zum Erbauer","From visitor to builder"],de:"Wie kann jeder Besucher ohne Vorkenntnisse mitbauen? Der Creator Hub und der Developer Hub sind als offene Gemeinschaftshäuser geplant und noch nicht live.",en:"How can every visitor help build without prior knowledge? The Creator Hub and Developer Hub are planned as open community houses and are not live yet.",nd:"Schon live: das RTS-Zeltlager und der Planer in der Spielgalaxie zum Skizzieren einer eigenen Galaxie.",ne:"Already live: the RTS campsite and the planner in the game galaxy for sketching your own galaxy."},
+{page:11,title:["Vordringen zur tiefsten Höhle","Approaching the Inmost Cave"],sub:["Das System hinter dem Glanz","The system behind the glow"],de:"Beiträge sollen sichtbar werden: In-World-Coins, leuchtende Verdienst-Sterne und eigene .g-Domains gehören zum geplanten System. Diese Funktionen sind noch nicht live.",en:"Contributions should be visible: in-world coins, glowing merit stars and personal .g domains are part of the planned system. These features are not live yet.",nd:"Kommt bald. MyChain ist aktuell ein reines lokales Testnetz ohne Geldwert.",ne:"Coming soon. MyChain is currently only a local test network with no monetary value."},
+{page:12,title:["Die entscheidende Prüfung","The Ordeal"],sub:["Die eisernen Regeln der Welt","The iron rules of the world"],de:"Der Galaxy-Kodex beschreibt fünf Regeln für Galaxy und Universal: eine eigene Welt, Helden statt seelenloser Platzhalter, Spiel ohne Geld-Stress, Maya als einzige Meister-Figur und geschützte Kinder.",en:"The Galaxy Codex describes five rules for Galaxy and Universal: an original world, heroes instead of soulless placeholders, gameplay without money stress, Maya as the only Meister character and protection for children.",nd:"Alle tragen ihre eigenen Rollen, nur Maya heißt „Meister“.",ne:"Everyone has their own role; only Maya is called “Meister”."},
+{page:13,title:["Die Belohnung & Der Rückweg","The Reward & The Road Back"],sub:["Was live ist — und was als Nächstes kommt","What is live — and what comes next"],de:"Galaxy lässt sich heute direkt im Browser erkunden: über die Alte Brücke laufen, mit Maya sprechen und ins Raumschiff steigen. Gleichzeitig ist der Rückweg erst der Anfang.",en:"You can explore Galaxy directly in your browser today: walk across the Old Bridge, talk to Maya and board your spaceship. At the same time, the road back is only the beginning.",nd:"Die Statusübersicht trennt verfügbare Bereiche von Entwürfen und kommenden Funktionen.",ne:"The status overview separates available areas from drafts and upcoming features."},
+{page:14,title:["Rückkehr mit dem Elixier","Return with the Elixir"],sub:["Dein erster Flug beginnt jetzt","Your first flight begins now"],de:"Von Heidelberg bis zwischen die Sterne: Das letzte Kapitel lädt dich ein, selbst loszufliegen und zu überlegen, was du zu dieser Welt beitragen möchtest.",en:"From Heidelberg to the stars: the final chapter invites you to set off yourself and consider what you would like to contribute to this world.",nd:"Fünf konkrete Schritte für deinen ersten Flug durch Galaxy Two.",ne:"Five concrete steps for your first flight through Galaxy Two."}
+];
+
+
+var ui={
+de:{ready:"Cockpit bereit",pause:"Sterne pausieren",resume:"Sterne fortsetzen",missions:"Missionen",eyebrow:"Handbuch & Heldenreise · Robin Brandt",subtitle:"Das Handbuch",intro:"In diesem Handbuch von Robin Brandt erlebst du Galaxy als Heldenreise in zehn Stationen: von einer Idee in Dossenheim bis zu einem eigenen Universum im Browser. Wähle eine Mission in der Konsole oder öffne das vollständige Handbuch.",location:"Startpunkt · Erde · Heidelberg",briefing:"Missionsbriefing",prev:"Zurück",next:"Weiter",bookmeta:"14 Seiten · Dezember 2026",download:"↓ PDF herunterladen",launch:"Launch / Handbuch öffnen (PDF)",future:"Work 2030 – das Buch (kommt bald), EN & DE",futureNote:"Vorgesehener Platz für das kommende Buch mit 120 Seiten.",page:"Seite",chapter:"Kapitel",open:"Kapitel im PDF öffnen"},
+en:{ready:"Cockpit ready",pause:"Pause stars",resume:"Resume stars",missions:"Missions",eyebrow:"Handbook & Hero’s Journey · Robin Brandt",subtitle:"Das Handbuch",intro:"Robin Brandt explains Galaxy as a hero’s journey in ten stages: from an idea in Dossenheim to a universe in the browser. Choose a mission from the console or open the complete handbook.",location:"Starting point · Earth · Heidelberg",briefing:"Mission briefing",prev:"Previous",next:"Next",bookmeta:"14 pages · German · December 2026",download:"↓ Download PDF",launch:"Launch / Open handbook (PDF)",future:"Work 2030 – the book (coming soon), EN & DE",futureNote:"Reserved space for the upcoming 120-page book.",page:"Page",chapter:"Chapter",open:"Open chapter in PDF (German)"}
+};
+var lang="de", selected=0;
+var $=function(id){return document.getElementById(id)};
+var list=$("mission-list");
+
+function render(scroll){
+ var idx=lang==="en"?1:0;
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=ui[lang][el.getAttribute("data-i18n")]});
+ var frag=document.createDocumentFragment();
+ var focused=document.activeElement && document.activeElement.classList.contains("mission") ? document.activeElement.dataset.index : null;
+ missions.forEach(function(m,i){
+  var li=document.createElement("li"),b=document.createElement("button");
+  b.type="button";b.className="mission";b.dataset.index=i;
+  b.setAttribute("aria-pressed",String(i===selected));
+  b.setAttribute("aria-controls","detail");
+  var n=document.createElement("span");n.className="mission-no";n.textContent=String(i+1).padStart(2,"0");
+  var t=document.createElement("span");t.className="mission-name";t.textContent=m.title[idx];
+  b.append(n,t);li.append(b);frag.append(li);
+  b.addEventListener("click",function(){selected=i;render(true)});
+ });
+ list.replaceChildren(frag);
+ var m=missions[selected];
+ $("detail-number").textContent=String(selected+1).padStart(2,"0");
+ $("detail-page").textContent=ui[lang].page+" "+m.page;
+ $("detail-title").textContent=ui[lang].chapter+" "+(selected+1)+" · "+m.title[idx]+": "+m.sub[idx];
+ $("detail-summary").textContent=m[lang];
+ $("detail-note").textContent=lang==="de"?m.nd:m.ne;
+ $("chapter-link").href="./galaxy-handbuch.pdf#page="+m.page;
+ $("chapter-text").textContent=ui[lang].open;
+ $("prev").disabled=selected===0;
+ $("next").disabled=selected===missions.length-1;
+ $("lang").textContent=lang==="de"?"EN":"DE";
+ $("lang").lang=lang==="de"?"en":"de";
+ $("lang").setAttribute("aria-label",lang==="de"?"Switch to English":"Auf Deutsch wechseln");
+ $("cover-link").setAttribute("aria-label",lang==="de"?"Handbuch als PDF öffnen":"Open handbook as PDF");
+ document.querySelector(".edition").textContent=lang==="de"?" /  Ausgabe Dezember 2026":" /  December 2026 edition";
+ document.querySelector(".console").setAttribute("aria-label",lang==="de"?"Startkonsole":"Launch console");
+ if(focused!==null)list.children[Number(focused)].firstChild.focus({preventScroll:true});
+ if(scroll && window.matchMedia("(max-width:1150px)").matches){
+   $("detail").scrollIntoView({behavior:reduced.matches?"auto":"smooth",block:"start"});
+ }
+}
+$("lang").addEventListener("click",function(){lang=lang==="de"?"en":"de";render(false);updateMotion()});
+$("prev").addEventListener("click",function(){if(selected>0){selected--;render(false)}});
+$("next").addEventListener("click",function(){if(selected<missions.length-1){selected++;render(false)}});
+
+var canvas=$("stars"),ctx=canvas.getContext("2d");
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+var width=0,height=0,stars=[],frame=0,last=0,userPaused=false;
+function resize(){
+ var dpr=Math.min(window.devicePixelRatio||1,1.5);
+ width=window.innerWidth;height=window.innerHeight;
+ canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ var count=Math.min(260,Math.max(90,Math.round(width*height/5500)));
+ stars=Array.from({length:count},function(){return {x:Math.random()*width,y:Math.random()*height,z:.25+Math.random()*.75,p:Math.random()*6.28}});
+ draw(0);
+}
+function draw(t){
+ ctx.clearRect(0,0,width,height);
+ for(var i=0;i<stars.length;i++){
+  var s=stars[i];
+  ctx.globalAlpha=Math.min(1,.3+s.z*.5+Math.sin(t*.001+s.p)*.15);
+  ctx.fillStyle=i%7===0?"#ffe3ad":"#dcecff";
+  ctx.beginPath();ctx.arc(s.x,s.y,.35+s.z*1.05,0,Math.PI*2);ctx.fill();
+ }
+ ctx.globalAlpha=1;
+}
+function stopped(){return document.hidden||userPaused||reduced.matches}
+function tick(t){
+ frame=0;
+ if(stopped())return;
+ var dt=last?Math.min(t-last,50):16;last=t;
+ for(var i=0;i<stars.length;i++){
+  var s=stars[i];
+  var dx=s.x-width/2,dy=s.y-height/2;
+  s.x+=dx*.000018*s.z*dt;
+  s.y+=dy*.000018*s.z*dt+.002*s.z*dt;
+  if(s.x<0||s.x>width||s.y<0||s.y>height){s.x=width/2+(Math.random()-.5)*width*.5;s.y=height/2+(Math.random()-.5)*height*.5;}
+ }
+ draw(t);
+ frame=requestAnimationFrame(tick);
+}
+function updateMotion(){
+ var paused=userPaused||reduced.matches;
+ $("motion").textContent=ui[lang][paused?"resume":"pause"];
+ $("motion").setAttribute("aria-pressed",String(paused));
+ $("motion").disabled=reduced.matches;
+ if(stopped()){
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;last=0;
+ }else if(!frame){last=0;frame=requestAnimationFrame(tick)}
+}
+$("motion").addEventListener("click",function(){userPaused=!userPaused;document.body.classList.toggle("paused",userPaused);updateMotion()});
+document.addEventListener("visibilitychange",updateMotion);
+window.addEventListener("pagehide",function(){if(frame)cancelAnimationFrame(frame);frame=0;last=0});
+window.addEventListener("pageshow",updateMotion);
+window.addEventListener("resize",resize);
+if(reduced.addEventListener)reduced.addEventListener("change",updateMotion);
+render(false);
+if(ctx){resize();updateMotion()}
+})();
+</script>
 </body>
 </html>
